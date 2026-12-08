@@ -106,7 +106,7 @@ installDisk = "/dev/" + sanitisedDisk
 installDiskWithPrefix = installDisk + diskPrefix
 
 def formatDiskAndMakeSwap():
-    standardConfig = str("label: gpt\n,1G,U\n,4G,S\n,,L/n")
+    standardConfig = "label: gpt\n,1G,U\n,4G,S\n,,L/n"
     formatBootPartition = ["mkfs.fat", "-F", "32", installDiskWithPrefix + "1"]
     makeSwapFile = ["mkswap", installDiskWithPrefix + "2"]
     formatMainPartition = ["mkfs.ext4", installDiskWithPrefix + "3"]
