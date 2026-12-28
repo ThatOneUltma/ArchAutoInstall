@@ -36,7 +36,7 @@ enableItAll = ["systemctl", "enable", "NetworkManager", "plasmalogin", ]
 currentDir = os.getcwd()
 grubInstall = ["grub-install", "--target=x86_64-efi", "--efi-directory=esp", "--bootloader-id=GRUB"]
 makegrubConfig = ["grub-mkconfig", "-o", "/boot/grub/grub.cfg"]
-likeThisScriptGetThisScript = ["cat ArchAutoInstall.py", ">", "/mnt/ArchAutoInstall.py"]
+likeThisScriptGetThisScript = ["echo", "ArchAutoInstall.py", ">", "/mnt/ArchAutoInstall.py"]
 
 sub.run(["touch", "install.log"])
 
