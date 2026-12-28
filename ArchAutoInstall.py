@@ -36,7 +36,7 @@ enableItAll = ["systemctl", "enable", "NetworkManager", "plasmalogin", ]
 currentDir = os.getcwd()
 grubInstall = ["grub-install", "--target=x86_64-efi", "--efi-directory=esp", "--bootloader-id=GRUB"]
 makegrubConfig = ["grub-mkconfig", "-o", "/boot/grub/grub.cfg"]
-likeThisScriptGetThisScript = ["git", "clone", "https://github.com/ThatOneUltma/ArchAutoInstall.git"]
+likeThisScriptGetThisScript = ["cat ArchAutoInstall.py", ">", "/mnt/ArchAutoInstall.py"]
 
 sub.run(["touch", "install.log"])
 
@@ -106,11 +106,10 @@ installDisk = "/dev/" + sanitisedDisk
 installDiskWithPrefix = installDisk + diskPrefix
 
 def formatDiskAndMakeSwap():
-    #standardConfig = "label: gpt\n,1G,U\n,4G,S\n,,L/n"
     formatBootPartition = ["mkfs.fat", "-F", "32", installDiskWithPrefix + "1"]
     makeSwapFile = ["mkswap", installDiskWithPrefix + "2"]
     formatMainPartition = ["mkfs.ext4", installDiskWithPrefix + "3"]
-    sub.run(["sfdisk", installDisk], input='label: gpt\n,1G,U\n,4G,S\n,,L/n')
+    sub.run(["sfdisk", installDisk, "<", "disk.layout.txt"])
     sub.run(formatBootPartition)
     sub.run(formatMainPartition)
     sub.run(makeSwapFile)
@@ -129,7 +128,7 @@ input(f"!! FINAL WARNING!! THIS IS PERMANENT AND ALL DATA ON {installDisk} WILL 
 formatDiskAndMakeSwap()
 mountDiskAndEnableSwap()
 sub.run(bootstrapLinux)
-sub.run("genfstab", "-U", ">>", "/mnt/etc/fstab")
+sub.run(["genfstab", "-U", ">>", "/mnt/etc/fstab"])
 print("Step one complete! Copying file to chroot environment and continuing from there...")
 os.chdir("../")
 os.chdir("/mnt")
